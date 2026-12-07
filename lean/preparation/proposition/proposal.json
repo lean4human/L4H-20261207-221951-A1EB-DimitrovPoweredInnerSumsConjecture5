@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers n ≥ 2 and k ≥ 1",
+      "id": "integer-range",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "φ is Euler’s totient",
+      "id": "euler-totient",
+      "lean_fragment": "let a : ℝ := Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ψ is Dedekind’s function ψ(n) = (n / ∏_{p|n} p) ∏_{p|n}(p+1) over distinct prime divisors p",
+      "id": "dedekind-psi",
+      "lean_fragment": "let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "σ is the sum of the positive divisors",
+      "id": "divisor-sum",
+      "lean_fragment": "let c : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let x = a^k · (b^k + c^k), y = b^k · (a^k + c^k), and z = c^k · (a^k + b^k).",
+      "id": "mixed-products",
+      "lean_fragment": "let x : ℝ := a ^ k * (b ^ k + c ^ k)\n  let y : ℝ := b ^ k * (a ^ k + c ^ k)\n  let z : ℝ := c ^ k * (a ^ k + b ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(x + y + z) · (1 / x + 1 / y + 1 / z) ≥",
+      "id": "reciprocal-product",
+      "lean_fragment": "(x + y + z) * (1 / x + 1 / y + 1 / z) ≥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(10 · (n - 1)^(2 · k) + 7 · (n^2 - 1)^k + (n + 1)^(2 · k)) / ((n - 1)^(2 · k) + (n^2 - 1)^k)",
+      "id": "explicit-lower-bound",
+      "lean_fragment": "(10 * (N - 1) ^ (2 * k) + 7 * (N ^ 2 - 1) ^ k + (N + 1) ^ (2 * k)) / ((N - 1) ^ (2 * k) + (N ^ 2 - 1) ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a44bd918a98fe1d8306a156b4a28b16b235460c",
+  "reading": {
+    "en": {
+      "contribution": "The proposition expresses the full lower bound for the mixed sum times its reciprocal sum, uniformly for every integer n ≥ 2 and k ≥ 1.",
+      "credit": "Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5, is the original proposer and proves the k = 1 case in Theorem 3. The TrureTuring result5 is later formalization credit. Its analytic supplier is the Apache-2.0 development led by Michael Mazur with OpenAI Codex participation.",
+      "motivation": "Dimitrov studies lower bounds built from Euler’s totient, Dedekind’s psi and the sum of divisors. Here the three arithmetic function values are all raised to k before the pairwise sums are formed.",
+      "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Let x = a^k · (b^k + c^k), y = b^k · (a^k + c^k), and z = c^k · (a^k + b^k). Then (x + y + z) · (1 / x + 1 / y + 1 / z) ≥ (10 · (n - 1)^(2 · k) + 7 · (n^2 - 1)^k + (n + 1)^(2 · k)) / ((n - 1)^(2 · k) + (n^2 - 1)^k).",
+      "title": "Dimitrov’s Conjecture 5 on reciprocal sums with powered inner summands"
+    },
+    "zh": {
+      "contribution": "命题保留三项混合乘积之和与三项倒数之和的乘积下界，并覆盖全部整数 n ≥ 2、k ≥ 1。",
+      "credit": "S. I. Dimitrov 提出猜想 5，并在定理 3 证明 k = 1。TrureTuring 的 result5 给出完整形式化证明，其中的三项比值不等式源于 Michael Mazur 主持、OpenAI Codex 参与生成的 Apache-2.0 项目。",
+      "motivation": "Dimitrov 研究由欧拉 φ 函数、戴德金 ψ 函数和正因数和 σ 构成的下界。这里三种函数值分别取 k 次幂，再组成两两之和。",
+      "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = a^k · (b^k + c^k)、y = b^k · (a^k + c^k)、z = c^k · (a^k + b^k)。 则 (x + y + z) · (1 / x + 1 / y + 1 / z) ≥ (10 · (n - 1)^(2 · k) + 7 · (n^2 - 1)^k + (n + 1)^(2 · k)) / ((n - 1)^(2 · k) + (n^2 - 1)^k)。",
+      "title": "Dimitrov 关于内层各项取幂时的倒数和乘积的猜想 5"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-221951-A1EB-DimitrovPoweredInnerSumsConjecture5",
+  "review_scope": {
+    "boundary_cases": "n = 2 and k = 1 are included and give equality 10 = 10. n = 0, n = 1 and k = 0 fall outside the quantified source range. The repeated prime factor example n = 4 gives ψ(4) = 6.",
+    "correspondence": {
+      "conclusion": "The sum of the three mixed terms times the sum of their reciprocals is at least the displayed quotient, whose numerator has coefficients 10, 7 and 1.",
+      "correspondence": "Substitute a, b and c for φ(n), ψ(n) and σ(n). Unfold x, y and z in both factors. The two factors, ≥ direction and each numerator and denominator term coincide with the source display.",
+      "definitions": "Use Nat.totient, the exact quotient by the product of distinct prime factors times the product of their successors, and ArithmeticFunction.sigma 1. The mixed terms are the pointwise kth power of one function times the sum of the other two function values to the kth power.",
+      "hypotheses": "The full hypotheses are n ≥ 2 and k ≥ 1. There is no primality, squarefreeness or coprimality requirement on n.",
+      "reviewer": "site-review-C8RK3XJUVqmsiOmPuaXvVZSugDIwRGOMnV2RaN1Dsd4",
+      "scope": "This is the whole Conjecture 5 of v1. Theorem 3 proves k = 1, while the original labels the full quantified statement a conjecture. Theorem 3 and the later TrureTuring proof retain their distinct credit.",
+      "source_statement": "S. I. Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5 (PDF page 4), says “For every integers k ≥ 1 and n ≥ 2, we have” and displays a single lower bound. Its three arithmetic functions are defined in §1."
+    },
+    "dependencies": "The target imports Mathlib for the naturals, reals, prime factor sets, totient and divisor sums. It defines psi locally. The TrureTuring proof is a separate reference.",
+    "domains": "n and k are natural because the bounds force positive integers. Finset products and exact division in the definition of psi are natural. The function values and n are then coerced into ℝ, with natural exponents and real arithmetic in the inequality.",
+    "nonvacuity": "The pair (n,k) = (2,1) meets both premises and gives three positive mixed terms 6, 12, 12. All four denominators are nonzero on the full admitted domain.",
+    "preparer": "site-publication-7a44bd918a98fe1d8306a156b4a28b16b235460c",
+    "reviewer": "site-review-C8RK3XJUVqmsiOmPuaXvVZSugDIwRGOMnV2RaN1Dsd4",
+    "source_sha256": "4d080c1f4ef5728171079317edb2811c7d1accfce61012ddcadea53e5b075c32",
+    "target_digest": "0f23edb584923ff45157c9982197a04ebed1b10ef57c8d389746689fc8af5fc5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Dimitrov"
+    ],
+    "locator": "arXiv:2606.12484v1, §2, Conjecture 5.",
+    "path": "README.md",
+    "prior_credit": "S. I. Dimitrov proposed Conjecture 5. Theorem 3 gives k = 1 after simplifying the right-hand side. TrureTuring’s DimitrovLowerBoundsC4C5.result5 proves the full range of the original conjecture. Its proof uses the three-term ratio inequality from the Apache-2.0 development directed by Michael Mazur with substantive OpenAI Codex generation.",
+    "revision": "7a44bd918a98fe1d8306a156b4a28b16b235460c",
+    "sha256": "4d080c1f4ef5728171079317edb2811c7d1accfce61012ddcadea53e5b075c32"
+  },
+  "source_digest": "4d080c1f4ef5728171079317edb2811c7d1accfce61012ddcadea53e5b075c32",
+  "sources": {
+    "README.md": {
+      "sha256": "4d080c1f4ef5728171079317edb2811c7d1accfce61012ddcadea53e5b075c32"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let psi : ℕ := n / n.primeFactors.prod (fun p => p) * n.primeFactors.prod (fun p => p + 1)\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  let x : ℝ := a ^ k * (b ^ k + c ^ k)\n  let y : ℝ := b ^ k * (a ^ k + c ^ k)\n  let z : ℝ := c ^ k * (a ^ k + b ^ k)\n  (x + y + z) * (1 / x + 1 / y + 1 / z) ≥\n    (10 * (N - 1) ^ (2 * k) + 7 * (N ^ 2 - 1) ^ k + (N + 1) ^ (2 * k)) / ((N - 1) ^ (2 * k) + (N ^ 2 - 1) ^ k)\n)\n",
+    "state": "preparing",
+    "target_digest": "0f23edb584923ff45157c9982197a04ebed1b10ef57c8d389746689fc8af5fc5"
+  },
+  "target_id": "proposition"
+}

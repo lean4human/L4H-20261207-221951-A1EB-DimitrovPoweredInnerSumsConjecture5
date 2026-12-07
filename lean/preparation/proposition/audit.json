@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 2 and k = 1 are included. n = 0, 1 and k = 0 are excluded by the source bounds.",
+      "clause": "integer-range",
+      "conclusion": "The inequality holds simultaneously for all admissible pairs.",
+      "definitions": "The displayed integers n and k appear as the argument and the exponent.",
+      "dependencies": "The target imports Mathlib for the naturals, reals, prime factor sets, totient and divisor sums. It defines psi locally. The TrureTuring proof is a separate reference.",
+      "hypotheses": "The full hypotheses are n ≥ 2 and k ≥ 1. There is no primality, squarefreeness or coprimality requirement on n.",
+      "nonvacuity": "The pair (n,k) = (2,1) meets both premises and gives three positive mixed terms 6, 12, 12. All four denominators are nonzero on the full admitted domain.",
+      "quantifiers": "Dimitrov quantifies over every integer k ≥ 1 and n ≥ 2. The two independent natural binders with lower-bound premises cover exactly those pairs, with the binder order exchanged.",
+      "scope_and_credit": "Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5, is the original proposer and proves the k = 1 case in Theorem 3. The TrureTuring result5 is later formalization credit. Its analytic supplier is the Apache-2.0 development led by Michael Mazur with OpenAI Codex participation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "φ(2) = 1 and φ(4) = 2. The source convention φ(1) = 1 is outside the conjecture.",
+      "clause": "euler-totient",
+      "conclusion": "The real base a is the value φ(n) for each n, reused consistently in all mixed products.",
+      "definitions": "Section 1 says the Euler totient “represents the number of integers up to n that are relatively prime to n”. Mathlib counts coprime naturals in [0,n). For n ≥ 2 neither 0 nor n is coprime to n, so this is the same count.",
+      "dependencies": "The target imports Mathlib for the naturals, reals, prime factor sets, totient and divisor sums. It defines psi locally. The TrureTuring proof is a separate reference.",
+      "hypotheses": "The full hypotheses are n ≥ 2 and k ≥ 1. There is no primality, squarefreeness or coprimality requirement on n.",
+      "nonvacuity": "1 is coprime to every allowed n, so a > 0.",
+      "quantifiers": "Dimitrov quantifies over every integer k ≥ 1 and n ≥ 2. The two independent natural binders with lower-bound premises cover exactly those pairs, with the binder order exchanged.",
+      "scope_and_credit": "Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5, is the original proposer and proves the k = 1 case in Theorem 3. The TrureTuring result5 is later formalization credit. Its analytic supplier is the Apache-2.0 development led by Michael Mazur with OpenAI Codex participation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 the quotient by the prime product is 1 and ψ(2) = 3. At n = 4 it is 2 and ψ(4) = 6, preserving multiplicity.",
+      "clause": "dedekind-psi",
+      "conclusion": "The two Lean products give exactly the displayed Dedekind function for every n in the source range.",
+      "definitions": "Section 1 gives ψ(n) = ∏ᵢ pᵢ^(aᵢ−1)(pᵢ+1). Nat.primeFactors contains each distinct prime once. For n ≥ 2, ∏_{p|n} p divides n, and the exact natural quotient is ∏ᵢ pᵢ^(aᵢ−1). The resulting natural value is coerced to ℝ as b.",
+      "dependencies": "The target imports Mathlib for the naturals, reals, prime factor sets, totient and divisor sums. It defines psi locally. The TrureTuring proof is a separate reference.",
+      "hypotheses": "The full hypotheses are n ≥ 2 and k ≥ 1. There is no primality, squarefreeness or coprimality requirement on n.",
+      "nonvacuity": "All prime powers and factors p + 1 in the equivalent formula are positive, so b > 0.",
+      "quantifiers": "Dimitrov quantifies over every integer k ≥ 1 and n ≥ 2. The two independent natural binders with lower-bound premises cover exactly those pairs, with the binder order exchanged.",
+      "scope_and_credit": "Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5, is the original proposer and proves the k = 1 case in Theorem 3. The TrureTuring result5 is later formalization credit. Its analytic supplier is the Apache-2.0 development led by Michael Mazur with OpenAI Codex participation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "σ(2) = 3 and σ(4) = 7. Only positive divisors of n in the admitted range contribute.",
+      "clause": "divisor-sum",
+      "conclusion": "The real base c is exactly σ(n).",
+      "definitions": "Section 1 says “Finally, let σ(n) denote the sum-of-divisors function.” ArithmeticFunction.sigma 1 sums d^1 over n.divisors. The source factor (pᵢ^(aᵢ+1)−1)/(pᵢ−1) is the sum of pᵢ^j for 0 ≤ j ≤ aᵢ, giving the same sum via prime decomposition.",
+      "dependencies": "The target imports Mathlib for the naturals, reals, prime factor sets, totient and divisor sums. It defines psi locally. The TrureTuring proof is a separate reference.",
+      "hypotheses": "The full hypotheses are n ≥ 2 and k ≥ 1. There is no primality, squarefreeness or coprimality requirement on n.",
+      "nonvacuity": "1 is a positive divisor, so c > 0.",
+      "quantifiers": "Dimitrov quantifies over every integer k ≥ 1 and n ≥ 2. The two independent natural binders with lower-bound premises cover exactly those pairs, with the binder order exchanged.",
+      "scope_and_credit": "Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5, is the original proposer and proves the k = 1 case in Theorem 3. The TrureTuring result5 is later formalization credit. Its analytic supplier is the Apache-2.0 development led by Michael Mazur with OpenAI Codex participation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the three products specialize to the left-hand terms of Theorem 3.",
+      "clause": "mixed-products",
+      "conclusion": "x, y and z reproduce the three products in their original order and are reused as the three reciprocal denominators.",
+      "definitions": "In the original first factor the three terms are φ^k(n)(ψ^k(n)+σ^k(n)), ψ^k(n)(φ^k(n)+σ^k(n)), and σ^k(n)(φ^k(n)+ψ^k(n)). All nine occurrences are pointwise powers and the inner additions follow exponentiation.",
+      "dependencies": "The target imports Mathlib for the naturals, reals, prime factor sets, totient and divisor sums. It defines psi locally. The TrureTuring proof is a separate reference.",
+      "hypotheses": "The full hypotheses are n ≥ 2 and k ≥ 1. There is no primality, squarefreeness or coprimality requirement on n.",
+      "nonvacuity": "The natural powers of the positive real bases a, b and c are positive, so x, y and z are positive throughout.",
+      "quantifiers": "Dimitrov quantifies over every integer k ≥ 1 and n ≥ 2. The two independent natural binders with lower-bound premises cover exactly those pairs, with the binder order exchanged.",
+      "scope_and_credit": "Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5, is the original proposer and proves the k = 1 case in Theorem 3. The TrureTuring result5 is later formalization credit. Its analytic supplier is the Apache-2.0 development led by Michael Mazur with OpenAI Codex participation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed pair (2,1) gives a product of 30 · (1/6 + 1/12 + 1/12) = 10.",
+      "clause": "reciprocal-product",
+      "conclusion": "Lean multiplies the two sums and compares them in the same ≥ direction as the original lower bound.",
+      "definitions": "The original second factor sums the reciprocals of the three entire mixed products. Each operand of division in Lean has type ℝ.",
+      "dependencies": "The target imports Mathlib for the naturals, reals, prime factor sets, totient and divisor sums. It defines psi locally. The TrureTuring proof is a separate reference.",
+      "hypotheses": "The full hypotheses are n ≥ 2 and k ≥ 1. There is no primality, squarefreeness or coprimality requirement on n.",
+      "nonvacuity": "x, y and z are strictly positive for every admissible pair, so the real total division convention at zero is never invoked here.",
+      "quantifiers": "Dimitrov quantifies over every integer k ≥ 1 and n ≥ 2. The two independent natural binders with lower-bound premises cover exactly those pairs, with the binder order exchanged.",
+      "scope_and_credit": "Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5, is the original proposer and proves the k = 1 case in Theorem 3. The TrureTuring result5 is later formalization credit. Its analytic supplier is the Apache-2.0 development led by Michael Mazur with OpenAI Codex participation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the numerator is 18n²−18n+4 and the denominator is 2n(n−1), yielding equation (3) for every allowed n. For (2,1) the fraction is (10+21+9)/(1+3) = 10.",
+      "clause": "explicit-lower-bound",
+      "conclusion": "The right side is the exact displayed fraction and forms the lower bound in Conjecture 5.",
+      "definitions": "N is the real coercion of n. The original numerator uses coefficients 10, 7, 1, bases n−1, n²−1, n+1 and respective exponents 2k, k, 2k. Its denominator uses the first two powers with coefficients 1 and 1. The Lean terms preserve precedence and use real subtraction and division.",
+      "dependencies": "The target imports Mathlib for the naturals, reals, prime factor sets, totient and divisor sums. It defines psi locally. The TrureTuring proof is a separate reference.",
+      "hypotheses": "The full hypotheses are n ≥ 2 and k ≥ 1. There is no primality, squarefreeness or coprimality requirement on n.",
+      "nonvacuity": "Both N−1 and N²−1 are positive for n ≥ 2, so the two powered denominator terms and their sum are positive.",
+      "quantifiers": "Dimitrov quantifies over every integer k ≥ 1 and n ≥ 2. The two independent natural binders with lower-bound premises cover exactly those pairs, with the binder order exchanged.",
+      "scope_and_credit": "Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5, is the original proposer and proves the k = 1 case in Theorem 3. The TrureTuring result5 is later formalization credit. Its analytic supplier is the Apache-2.0 development led by Michael Mazur with OpenAI Codex participation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5af566eda361f3b133a03d22c07b4f5c3cf3c1b32286400db362152f2029fc57",
+  "repository": "lean4human/L4H-20261207-221951-A1EB-DimitrovPoweredInnerSumsConjecture5",
+  "reviewer_operation": "site-review-C8RK3XJUVqmsiOmPuaXvVZSugDIwRGOMnV2RaN1Dsd4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact quantifier excerpt of §2, Conjecture 5, is “For every integers k ≥ 1 and n ≥ 2, we have”. Transcribing the display, its first factor is [φ^k(n)(ψ^k(n)+σ^k(n))+ψ^k(n)(φ^k(n)+σ^k(n))+σ^k(n)(φ^k(n)+ψ^k(n))]. Its second factor is [1/(φ^k(n)(ψ^k(n)+σ^k(n)))+1/(ψ^k(n)(φ^k(n)+σ^k(n)))+1/(σ^k(n)(φ^k(n)+ψ^k(n)))]. The product is ≥ [10(n−1)^(2k)+7(n²−1)^k+(n+1)^(2k)]/[(n−1)^(2k)+(n²−1)^k]. The manuscript anchors correspond to the two binders, each of the three §1 definitions, all three mixed terms, all three reciprocals, the direction and the full right-hand fraction. The variables abbreviated in the manuscript expand to the original display. There is one universally quantified inequality and the §1 conventions at n = 1 do not introduce any new obligation. Theorem 3 is obtained by substituting k = 1 and canceling a common factor of two. https://arxiv.org/html/2606.12484v1#Thmconjecture5",
+  "source_digest": "4d080c1f4ef5728171079317edb2811c7d1accfce61012ddcadea53e5b075c32",
+  "target_id": "proposition"
+}
