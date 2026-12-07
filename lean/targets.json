@@ -24,6 +24,30 @@
           "value": "这个下界对任意允许的 n 和指数 k 统一约束内层各项取幂时的倒数和乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 2 and k = 1 are included and give equality 10 = 10. n = 0, n = 1 and k = 0 fall outside the quantified source range. The repeated prime factor example n = 4 gives ψ(4) = 6.",
+        "correspondence": {
+          "conclusion": "The sum of the three mixed terms times the sum of their reciprocals is at least the displayed quotient, whose numerator has coefficients 10, 7 and 1.",
+          "correspondence": "Substitute a, b and c for φ(n), ψ(n) and σ(n). Unfold x, y and z in both factors. The two factors, ≥ direction and each numerator and denominator term coincide with the source display.",
+          "definitions": "Use Nat.totient, the exact quotient by the product of distinct prime factors times the product of their successors, and ArithmeticFunction.sigma 1. The mixed terms are the pointwise kth power of one function times the sum of the other two function values to the kth power.",
+          "hypotheses": "The full hypotheses are n ≥ 2 and k ≥ 1. There is no primality, squarefreeness or coprimality requirement on n.",
+          "reviewer": "site-review-C8RK3XJUVqmsiOmPuaXvVZSugDIwRGOMnV2RaN1Dsd4",
+          "scope": "This is the whole Conjecture 5 of v1. Theorem 3 proves k = 1, while the original labels the full quantified statement a conjecture. Theorem 3 and the later TrureTuring proof retain their distinct credit.",
+          "source_statement": "S. I. Dimitrov, arXiv:2606.12484v1, §2, Conjecture 5 (PDF page 4), says “For every integers k ≥ 1 and n ≥ 2, we have” and displays a single lower bound. Its three arithmetic functions are defined in §1."
+        },
+        "dependencies": "The target imports Mathlib for the naturals, reals, prime factor sets, totient and divisor sums. It defines psi locally. The TrureTuring proof is a separate reference.",
+        "domains": "n and k are natural because the bounds force positive integers. Finset products and exact division in the definition of psi are natural. The function values and n are then coerced into ℝ, with natural exponents and real arithmetic in the inequality.",
+        "evidence": {
+          "audit_sha256": "b7a4e12d5971971350d91812ea0f5d5f5447719484c5acd81bee116ba7ded173",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5af566eda361f3b133a03d22c07b4f5c3cf3c1b32286400db362152f2029fc57"
+        },
+        "nonvacuity": "The pair (n,k) = (2,1) meets both premises and gives three positive mixed terms 6, 12, 12. All four denominators are nonzero on the full admitted domain.",
+        "preparer": "site-publication-7a44bd918a98fe1d8306a156b4a28b16b235460c",
+        "reviewer": "site-review-C8RK3XJUVqmsiOmPuaXvVZSugDIwRGOMnV2RaN1Dsd4",
+        "source_sha256": "4d080c1f4ef5728171079317edb2811c7d1accfce61012ddcadea53e5b075c32",
+        "target_digest": "0f23edb584923ff45157c9982197a04ebed1b10ef57c8d389746689fc8af5fc5"
+      },
       "source": {
         "authors": [
           "S. I. Dimitrov"
@@ -34,7 +58,7 @@
         "revision": "7a44bd918a98fe1d8306a156b4a28b16b235460c",
         "sha256": "4d080c1f4ef5728171079317edb2811c7d1accfce61012ddcadea53e5b075c32"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0f23edb584923ff45157c9982197a04ebed1b10ef57c8d389746689fc8af5fc5"
     }
   }
